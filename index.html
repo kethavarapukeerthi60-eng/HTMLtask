@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Shopping App</title>
+</head>
+<body>
+
+    <h1>Shopping App</h1>
+
+    <h3>Product 1 - $10</h3>
+    <button onclick="addToCart('Product 1', 10)">Add to Cart</button>
+
+    <h3>Product 2 - $15</h3>
+    <button onclick="addToCart('Product 2', 15)">Add to Cart</button>
+
+    <h3>Product 3 - $20</h3>
+    <button onclick="addToCart('Product 3', 20)">Add to Cart</button>
+
+    <h2>Cart</h2>
+    <ul id="cart"></ul>
+    <p>Total: $<span id="total">0</span></p>
+
+    <script>
+        let total = 0;
+
+        function addToCart(name, price) {
+            const cart = document.getElementById("cart");
+            const item = document.createElement("li");
+            item.textContent = name + " - $" + price;
+            cart.appendChild(item);
+
+            total += price;
+            document.getElementById("total").textContent = total;
+        }
+    </script>
+
+</body>
+</html>
